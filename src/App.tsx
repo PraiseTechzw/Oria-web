@@ -16,6 +16,8 @@ const AiCompanionScreen = lazy(() => import('./pages/AiCompanionScreen').then((m
 const ProfileScreen = lazy(() => import('./pages/ProfileScreen').then((m) => ({ default: m.ProfileScreen })));
 const CommandPalette = lazy(() => import('./components/WebPolish').then((m) => ({ default: m.CommandPalette })));
 
+const SIDEBAR_STORAGE_KEY = 'oria_sidebar_collapsed';
+
 const OriaShell: React.FC = () => {
   const { activeTab, settings, toastMessage } = useOria();
   const offline = useOfflineLibrary(settings.defaultTranslation);
@@ -23,6 +25,25 @@ const OriaShell: React.FC = () => {
   const [pinInput, setPinInput] = useState('');
   const [pinError, setPinError] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(() => {
+    try {
+      return localStorage.getItem(SIDEBAR_STORAGE_KEY) === '1';
+    } catch {
+      return false;
+    }
+  });
+
+  const toggleSidebar = () => {
+    setSidebarCollapsed((prev) => {
+      const next = !prev;
+      try {
+        localStorage.setItem(SIDEBAR_STORAGE_KEY, next ? '1' : '0');
+      } catch {
+        // Ignore storage error
+      }
+      return next;
+    });
+  };
 
   const hideBottomChrome = activeTab === 'bible' && settings.fullScreenReading;
 
@@ -88,10 +109,19 @@ const OriaShell: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-[var(--oria-bg)] text-[var(--oria-text-primary)] transition-colors duration-200">
-      <NavigationRail />
+      <NavigationRail
+        collapsed={sidebarCollapsed}
+        onToggleCollapse={toggleSidebar}
+        installedCount={offline.installedCount}
+        totalCount={offline.totalCount}
+      />
       <OfflineStatusBanner installedCount={offline.installedCount} />
 
-      <div className="lg:pl-[106px] min-h-screen flex flex-col">
+      <div
+        className={`min-h-screen flex flex-col transition-[padding] duration-200 ease-out ${
+          sidebarCollapsed ? 'lg:pl-[76px]' : 'lg:pl-[260px]'
+        }`}
+      >
         <DesktopTopBar
           onOpenCommandPalette={() => setPaletteOpen(true)}
           installedCount={offline.installedCount}
@@ -109,7 +139,7 @@ const OriaShell: React.FC = () => {
         </div>
       </div>
 
-      <MiniAudioPlayer hideForFocus={hideBottomChrome} />
+      <MiniAudioPlayer hideForFocus={hideBottomChrome} sidebarCollapsed={sidebarCollapsed} />
       <BottomPillNav hidden={hideBottomChrome} />
 
       {paletteOpen && (

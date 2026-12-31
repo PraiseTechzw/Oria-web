@@ -87,7 +87,7 @@ export const ProfileScreen: React.FC = () => {
   };
 
   return (
-    <div className="mx-auto w-full max-w-4xl px-4 sm:px-6 lg:px-8 pt-6 pb-28 lg:pb-14 space-y-6 animate-oria-fade">
+    <div className="mx-auto w-full max-w-5xl px-4 sm:px-6 lg:px-10 pt-6 lg:pt-8 pb-28 lg:pb-14 space-y-6 animate-oria-fade">
       <header className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-3">
           {view === 'settings' && (

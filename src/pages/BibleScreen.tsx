@@ -312,8 +312,12 @@ export const BibleScreen: React.FC = () => {
   return (
     <div className="min-h-screen flex flex-col">
       {/* Sticky Top Reader Bar */}
-      <header className="sticky top-0 z-20 px-3 sm:px-6 pt-3 pb-2 bg-[var(--oria-bg)]/90 backdrop-blur-md border-b border-[var(--oria-divider)]/60">
-        <div className="mx-auto max-w-4xl flex items-center justify-between gap-2">
+      <header
+        className={`sticky z-20 px-3 sm:px-6 lg:px-10 pt-3 pb-2.5 bg-[var(--oria-bg)]/92 backdrop-blur-md border-b border-[var(--oria-divider)]/60 ${
+          settings.fullScreenReading ? 'top-0' : 'top-0 lg:top-[64px]'
+        }`}
+      >
+        <div className="mx-auto max-w-5xl flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 min-w-0">
             <button
               type="button"
@@ -881,7 +885,7 @@ export const BibleScreen: React.FC = () => {
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
           aria-label="Scroll to top"
           title="Back to top"
-          className="fixed right-4 sm:right-6 bottom-24 lg:bottom-8 z-30 h-11 w-11 rounded-full oria-raised-lg flex items-center justify-center text-[var(--oria-accent)] cursor-pointer oria-pressable animate-oria-fade"
+          className="fixed right-4 sm:right-6 lg:right-8 bottom-24 lg:bottom-8 z-30 h-11 w-11 rounded-full oria-raised-lg flex items-center justify-center text-[var(--oria-accent)] cursor-pointer oria-pressable animate-oria-fade"
         >
           <ArrowUp className="w-4 h-4" />
         </button>

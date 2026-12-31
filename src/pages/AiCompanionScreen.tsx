@@ -434,7 +434,7 @@ export const AiCompanionScreen: React.FC = () => {
     : 0;
 
   return (
-    <div className="mx-auto w-full max-w-5xl px-4 sm:px-6 lg:px-8 pt-6 pb-28 lg:pb-14 space-y-6 animate-oria-fade">
+    <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-10 pt-6 lg:pt-8 pb-28 lg:pb-14 space-y-6 animate-oria-fade">
       {/* Header */}
       <header className="flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3.5">
@@ -559,7 +559,7 @@ export const AiCompanionScreen: React.FC = () => {
             </div>
           )}
 
-          <div className="oria-raised rounded-[28px] p-5 min-h-[340px] flex flex-col justify-between gap-5">
+          <div className="oria-raised rounded-[28px] p-5 sm:p-6 min-h-[380px] lg:min-h-[460px] flex flex-col justify-between gap-5">
             {messages.length === 0 ? (
               <div className="py-6 space-y-5 text-center">
                 <div className="oria-inset mx-auto h-12 w-12 rounded-full flex items-center justify-center text-[var(--oria-accent)]">
@@ -651,7 +651,7 @@ export const AiCompanionScreen: React.FC = () => {
       {/* STUDY MODES */}
       {tab === 'modes' && (
         <div className="space-y-5">
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
             {STUDY_MODES.map((m) => (
               <button
                 key={m.id}

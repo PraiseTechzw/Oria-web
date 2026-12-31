@@ -104,25 +104,72 @@ export const OfflineStatusBanner: React.FC<{ installedCount: number }> = ({ inst
   );
 };
 
+const TAB_TITLES: Record<string, string> = {
+  home: 'Home Sanctuary',
+  bible: 'Bible Reader',
+  study: 'Study Studio',
+  ai: 'AI Bible Studio',
+  profile: 'Profile & Settings',
+};
+
+const STUDY_LABELS: Record<string, string> = {
+  search: 'Search',
+  bookmarks: 'Bookmarks',
+  highlights: 'Highlights',
+  notes: 'Notes',
+  plans: 'Reading Plans',
+  tools: 'Reference',
+  world: 'Biblical World',
+  memory: 'Memory Verses',
+  insights: 'Insights',
+};
+
 export const DesktopTopBar: React.FC<{
   onOpenCommandPalette: () => void;
   installedCount: number;
   totalCount: number;
 }> = ({ onOpenCommandPalette, installedCount, totalCount }) => {
-  const { settings, cycleThemeMode, setShowTranslationSheet, activeTab } = useOria();
+  const { settings, cycleThemeMode, setShowTranslationSheet, activeTab, studyInitialTab, readerTarget } = useOria();
   const isOnline = useOnlineStatus();
   const isDark = settings.themeMode === 'dark' || settings.themeMode === 'amoled';
 
   if (activeTab === 'bible' && settings.fullScreenReading) return null;
 
+  const sectionTitle = TAB_TITLES[activeTab] || 'Sanctuary';
+  const currentBook =
+    activeTab === 'bible'
+      ? CANONICAL_BOOKS.find((b) => b.usfmCode === readerTarget.usfmCode)?.englishName || readerTarget.usfmCode
+      : null;
+
   return (
-    <div className="hidden lg:flex sticky top-0 z-20 px-8 pt-3.5 pb-2 bg-[var(--oria-bg)]/85 backdrop-blur-md">
-      <div className="mx-auto w-full max-w-5xl flex items-center justify-between gap-4">
-        {/* Quick Jump Command Bar */}
+    <header className="hidden lg:flex sticky top-0 z-20 h-[64px] items-center px-6 lg:px-10 bg-[var(--oria-bg)]/88 backdrop-blur-md border-b border-[var(--oria-divider)]/70">
+      <div className="mx-auto w-full max-w-6xl flex items-center justify-between gap-6">
+        {/* Zone 1: Contextual Breadcrumb */}
+        <div className="flex items-center gap-2 text-[13.5px] min-w-0 shrink-0 whitespace-nowrap">
+          <span className="font-semibold text-[var(--oria-text-primary)]">{sectionTitle}</span>
+          {activeTab === 'bible' && currentBook && (
+            <>
+              <span className="text-[var(--oria-text-tertiary)]" aria-hidden="true">/</span>
+              <span className="text-[var(--oria-text-secondary)] truncate max-w-[180px]">
+                {currentBook} {readerTarget.chapterNumber}
+              </span>
+            </>
+          )}
+          {activeTab === 'study' && (
+            <>
+              <span className="text-[var(--oria-text-tertiary)]" aria-hidden="true">/</span>
+              <span className="text-[var(--oria-text-secondary)]">
+                {STUDY_LABELS[studyInitialTab] || studyInitialTab}
+              </span>
+            </>
+          )}
+        </div>
+
+        {/* Zone 2: Quick Jump Command Bar */}
         <button
           type="button"
           onClick={onOpenCommandPalette}
-          className="oria-inset flex items-center justify-between gap-3 rounded-full px-4 h-10 min-w-[290px] max-w-md flex-1 text-left cursor-pointer hover:ring-1 hover:ring-[var(--oria-accent)]/35 transition-all"
+          className="oria-inset flex items-center justify-between gap-3 rounded-full px-4 h-9.5 min-w-[260px] max-w-md flex-1 text-left cursor-pointer hover:ring-1 hover:ring-[var(--oria-accent)]/35 transition-all"
         >
           <span className="inline-flex items-center gap-2.5 text-[13px] text-[var(--oria-text-tertiary)] truncate">
             <Search className="w-3.5 h-3.5 shrink-0" />
@@ -133,30 +180,23 @@ export const DesktopTopBar: React.FC<{
           </kbd>
         </button>
 
-        {/* Right Controls */}
-        <div className="flex items-center gap-2 shrink-0">
+        {/* Zone 3: Single Clean Utility Cluster */}
+        <div className="flex items-center gap-2.5 shrink-0">
           <button
             type="button"
             onClick={() => setShowTranslationSheet(true)}
-            title="Offline Bible library"
-            className="oria-raised-sm h-10 rounded-full px-3.5 inline-flex items-center gap-2 text-[12px] font-semibold text-[var(--oria-text-secondary)] hover:text-[var(--oria-accent)] cursor-pointer oria-pressable whitespace-nowrap"
+            title={`Active Bible: ${settings.defaultTranslation} (${installedCount}/${totalCount} saved offline)`}
+            className="oria-raised-sm h-9.5 rounded-full px-3.5 inline-flex items-center gap-2 text-[12px] font-semibold text-[var(--oria-text-primary)] hover:text-[var(--oria-accent)] cursor-pointer oria-pressable whitespace-nowrap"
           >
             {isOnline ? (
-              <HardDrive className="w-3.5 h-3.5 text-[var(--oria-success)]" />
+              <HardDrive className="w-3.5 h-3.5 text-[var(--oria-success)] shrink-0" />
             ) : (
-              <CloudOff className="w-3.5 h-3.5 text-[var(--oria-warning)]" />
+              <CloudOff className="w-3.5 h-3.5 text-[var(--oria-warning)] shrink-0" />
             )}
-            <span className="tabular-nums">
-              {installedCount}/{totalCount} Offline
+            <span className="font-bold text-[var(--oria-accent)]">{settings.defaultTranslation}</span>
+            <span className="text-[var(--oria-text-tertiary)] tabular-nums hidden xl:inline">
+              {installedCount}/{totalCount}
             </span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setShowTranslationSheet(true)}
-            className="oria-raised-sm h-10 rounded-full px-3.5 inline-flex items-center text-[12px] font-bold tracking-wide text-[var(--oria-accent)] cursor-pointer oria-pressable whitespace-nowrap"
-          >
-            {settings.defaultTranslation}
           </button>
 
           <PWAInstallButton compact />
@@ -169,7 +209,7 @@ export const DesktopTopBar: React.FC<{
           />
         </div>
       </div>
-    </div>
+    </header>
   );
 };
 

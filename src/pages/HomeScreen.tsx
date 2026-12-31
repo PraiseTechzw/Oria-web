@@ -179,7 +179,7 @@ export const HomeScreen: React.FC = () => {
   };
 
   return (
-    <div className="mx-auto w-full max-w-5xl px-4 sm:px-6 lg:px-8 pt-6 pb-28 lg:pb-14 space-y-7 animate-oria-fade">
+    <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-10 pt-6 lg:pt-8 pb-28 lg:pb-14 space-y-7 animate-oria-fade">
       {/* Header */}
       <header className="flex items-start justify-between gap-4">
         <div className="min-w-0">
@@ -529,72 +529,73 @@ export const HomeScreen: React.FC = () => {
         </div>
       </section>
 
-      {/* Active Reading Plan */}
-      {activePlan && (
-        <section className="space-y-4">
-          <SectionHeader
-            title="Daily Reading Plan"
-            subtitle={`${activePlan.category} · ${activePlan.totalDays} days`}
-            actionLabel="All Plans"
-            onAction={() => openStudyTab('plans')}
-          />
-          <div className="oria-raised rounded-[28px] p-6 flex flex-col sm:flex-row sm:items-center gap-6">
-            <NeumorphicProgressRing
-              progress={planProgress}
-              centerLabel={`${completedCount}/${activePlanDays.length}`}
-              centerSublabel="Days"
+      {/* Daily Rhythms Row: Active Reading Plan + Daily Devotional side-by-side on Desktop */}
+      <section className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-stretch">
+        {activePlan && (
+          <div className="xl:col-span-7 flex flex-col gap-4">
+            <SectionHeader
+              title="Daily Reading Plan"
+              subtitle={`${activePlan.category} · ${activePlan.totalDays} days`}
+              actionLabel="All Plans"
+              onAction={() => openStudyTab('plans')}
             />
-            <div className="flex-1 min-w-0">
-              <h3 className="font-display text-[26px] font-semibold text-[var(--oria-text-primary)] leading-tight">
-                {activePlan.title}
-              </h3>
-              {nextPlanDay && (
-                <>
-                  <p className="mt-1 text-[13.5px] font-medium text-[var(--oria-accent)]">
-                    Day {nextPlanDay.dayNumber} · {nextPlanDay.passageLabel} — {nextPlanDay.title}
-                  </p>
-                  <p className="mt-1.5 text-[13px] leading-relaxed text-[var(--oria-text-secondary)]">
-                    {nextPlanDay.reflection}
-                  </p>
-                </>
-              )}
-              <div className="mt-4 flex flex-wrap items-center gap-2.5">
+            <div className="oria-raised rounded-[28px] p-6 flex flex-col sm:flex-row sm:items-center gap-6 flex-1">
+              <NeumorphicProgressRing
+                progress={planProgress}
+                centerLabel={`${completedCount}/${activePlanDays.length}`}
+                centerSublabel="Days"
+              />
+              <div className="flex-1 min-w-0">
+                <h3 className="font-display text-[26px] font-semibold text-[var(--oria-text-primary)] leading-tight">
+                  {activePlan.title}
+                </h3>
                 {nextPlanDay && (
                   <>
-                    <NeumorphicButton
-                      variant="primary"
-                      size="sm"
-                      onClick={() => openBiblePassage(nextPlanDay.usfmCode, nextPlanDay.chapterNumber)}
-                    >
-                      Read {nextPlanDay.passageLabel}
-                    </NeumorphicButton>
-                    <NeumorphicButton
-                      variant="secondary"
-                      size="sm"
-                      onClick={() => {
-                        const isDone = completedSet.has(nextPlanDay.dayNumber);
-                        togglePlanDay(activePlan.id, nextPlanDay.dayNumber);
-                        notify(isDone ? `Unmarked Day ${nextPlanDay.dayNumber}` : `Marked Day ${nextPlanDay.dayNumber} complete`);
-                      }}
-                    >
-                      <Check className="w-3.5 h-3.5" />
-                      {completedSet.has(nextPlanDay.dayNumber) ? 'Completed' : 'Mark Done'}
-                    </NeumorphicButton>
+                    <p className="mt-1 text-[13.5px] font-medium text-[var(--oria-accent)]">
+                      Day {nextPlanDay.dayNumber} · {nextPlanDay.passageLabel} — {nextPlanDay.title}
+                    </p>
+                    <p className="mt-1.5 text-[13px] leading-relaxed text-[var(--oria-text-secondary)]">
+                      {nextPlanDay.reflection}
+                    </p>
                   </>
                 )}
+                <div className="mt-4 flex flex-wrap items-center gap-2.5">
+                  {nextPlanDay && (
+                    <>
+                      <NeumorphicButton
+                        variant="primary"
+                        size="sm"
+                        onClick={() => openBiblePassage(nextPlanDay.usfmCode, nextPlanDay.chapterNumber)}
+                      >
+                        Read {nextPlanDay.passageLabel}
+                      </NeumorphicButton>
+                      <NeumorphicButton
+                        variant="secondary"
+                        size="sm"
+                        onClick={() => {
+                          const isDone = completedSet.has(nextPlanDay.dayNumber);
+                          togglePlanDay(activePlan.id, nextPlanDay.dayNumber);
+                          notify(isDone ? `Unmarked Day ${nextPlanDay.dayNumber}` : `Marked Day ${nextPlanDay.dayNumber} complete`);
+                        }}
+                      >
+                        <Check className="w-3.5 h-3.5" />
+                        {completedSet.has(nextPlanDay.dayNumber) ? 'Completed' : 'Mark Done'}
+                      </NeumorphicButton>
+                    </>
+                  )}
+                </div>
               </div>
             </div>
           </div>
-        </section>
-      )}
+        )}
 
-      {/* Daily Devotional */}
-      <section className="space-y-4">
-        <SectionHeader
-          title="Daily Devotional"
-          subtitle={`${devotional.theme} · ${devotional.readMinutes} min read`}
-        />
-        <article className="oria-raised rounded-[28px] overflow-hidden">
+        {/* Daily Devotional */}
+        <div className={`${activePlan ? 'xl:col-span-5' : 'xl:col-span-12'} flex flex-col gap-4`}>
+          <SectionHeader
+            title="Daily Devotional"
+            subtitle={`${devotional.theme} · ${devotional.readMinutes} min read`}
+          />
+          <article className="oria-raised rounded-[28px] overflow-hidden flex flex-col flex-1">
           <div className="relative h-36 sm:h-44 overflow-hidden">
             <img
               src="/images/img_devotional_dawn.jpg"
@@ -651,8 +652,9 @@ export const HomeScreen: React.FC = () => {
                 Open Chapter <ArrowRight className="w-3.5 h-3.5" />
               </NeumorphicButton>
             </div>
-          </div>
-        </article>
+            </div>
+          </article>
+        </div>
       </section>
 
       {/* Recently Read Carousel */}
@@ -685,7 +687,7 @@ export const HomeScreen: React.FC = () => {
             actionLabel="All Saved"
             onAction={() => openStudyTab('bookmarks')}
           />
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {favourites.slice(0, 4).map((fav) => (
               <button
                 key={fav.id}

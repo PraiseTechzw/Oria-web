@@ -2,7 +2,7 @@ import React from 'react';
 
 export const PageSkeleton: React.FC = () => (
   <div
-    className="mx-auto w-full max-w-5xl px-4 sm:px-6 lg:px-8 pt-6 pb-28 lg:pb-14 space-y-6 animate-pulse"
+    className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-10 pt-6 lg:pt-8 pb-28 lg:pb-14 space-y-6 animate-pulse"
     role="status"
     aria-live="polite"
     aria-label="Loading view"

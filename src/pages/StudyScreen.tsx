@@ -62,6 +62,7 @@ export const StudyScreen: React.FC = () => {
     recordSearch,
     quizAttempts,
     openBiblePassage,
+    openStudyTab,
     notify,
     uniqueChaptersRead,
     favourites,
@@ -188,7 +189,7 @@ export const StudyScreen: React.FC = () => {
   };
 
   return (
-    <div className="mx-auto w-full max-w-5xl px-4 sm:px-6 lg:px-8 pt-6 pb-28 lg:pb-14 space-y-6 animate-oria-fade">
+    <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-10 pt-6 lg:pt-8 pb-28 lg:pb-14 space-y-6 animate-oria-fade">
       <header>
         <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[var(--oria-accent)]">
           Personal Library
@@ -206,7 +207,10 @@ export const StudyScreen: React.FC = () => {
             <button
               key={t.id}
               type="button"
-              onClick={() => setTab(t.id)}
+              onClick={() => {
+                setTab(t.id);
+                openStudyTab(t.id);
+              }}
               className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-[13px] font-semibold whitespace-nowrap shrink-0 cursor-pointer transition-all ${
                 active
                   ? 'bg-[var(--oria-accent)] text-[var(--oria-on-accent)] shadow-sm'
@@ -423,7 +427,7 @@ export const StudyScreen: React.FC = () => {
               );
             }
             return (
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
                 {items.map((bm) => (
                   <div key={bm.id} className="oria-raised rounded-[24px] p-5 flex flex-col justify-between gap-3">
                     <button
@@ -497,17 +501,21 @@ export const StudyScreen: React.FC = () => {
               );
             }
             return (
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
                 {list.map((h) => (
                   <button
                     key={h.id}
                     type="button"
                     onClick={() => openBiblePassage(h.usfmCode, h.chapterNumber, h.verseNumber)}
                     className="oria-raised rounded-[24px] p-5 text-left oria-pressable cursor-pointer"
-                    style={{ borderLeft: `4px solid ${swatchMap[h.colorKey]?.dot || 'var(--oria-accent)'}` }}
                   >
-                    <p className="text-[12.5px] font-bold text-[var(--oria-accent)]">
-                      {formatReference(h.bookName, h.chapterNumber, h.verseNumber)} · {h.translationCode}
+                    <p className="inline-flex items-center gap-2 text-[12.5px] font-bold text-[var(--oria-accent)]">
+                      <span
+                        className="h-2.5 w-2.5 rounded-full shrink-0"
+                        style={{ backgroundColor: swatchMap[h.colorKey]?.dot || 'var(--oria-accent)' }}
+                        aria-hidden="true"
+                      />
+                      <span>{formatReference(h.bookName, h.chapterNumber, h.verseNumber)} · {h.translationCode}</span>
                     </p>
                     <p className="mt-2 font-scripture-lora text-[14.5px] leading-relaxed text-[var(--oria-text-primary)] line-clamp-3">
                       “{h.verseText}”
@@ -537,7 +545,7 @@ export const StudyScreen: React.FC = () => {
               onAction={() => openNoteEditor()}
             />
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
               {notes.map((n) => (
                 <div key={n.id} className="oria-raised rounded-[24px] p-5 flex flex-col justify-between gap-3">
                   <div>
@@ -838,7 +846,7 @@ export const StudyScreen: React.FC = () => {
                   </button>
                 ))}
               </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
                 {filteredStrongs.map((entry) => (
                   <div key={entry.strongsNumber} className="oria-raised rounded-[24px] p-5 space-y-2.5">
                     <div className="flex items-start justify-between gap-2">
@@ -892,7 +900,7 @@ export const StudyScreen: React.FC = () => {
                   </button>
                 ))}
               </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
                 {filteredIntros.map((b) => (
                   <div key={b.usfmCode} className="oria-raised rounded-[24px] p-5 space-y-2">
                     <div className="flex items-center justify-between gap-2">
