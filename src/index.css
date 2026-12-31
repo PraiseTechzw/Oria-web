@@ -1,0 +1,346 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Bundled ORIA Typography */
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("/fonts/cormorant_garamond.ttf") format("truetype");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Lora";
+  src: url("/fonts/lora.ttf") format("truetype");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Literata";
+  src: url("/fonts/literata.ttf") format("truetype");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("/fonts/source_serif_4.ttf") format("truetype");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/fonts/plus_jakarta_sans.ttf") format("truetype");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ORIA Design Tokens — Light (Ivory) default */
+:root,
+[data-theme="light"] {
+  --oria-bg: #ede8df;
+  --oria-surface: #f0ece4;
+  --oria-surface-elevated: #f5f2ec;
+  --oria-surface-pressed: #e6e0d5;
+  --oria-surface-inset: #e7e2d8;
+  --oria-shadow-light: #ffffff;
+  --oria-shadow-dark: #c8c0b2;
+  --oria-bevel-light: rgba(255, 255, 255, 0.72);
+  --oria-bevel-dark: rgba(154, 144, 128, 0.22);
+  --oria-accent: #9c7638;
+  --oria-on-accent: #fffcf7;
+  --oria-accent-soft: rgba(156, 118, 56, 0.16);
+  --oria-secondary: #3e5663;
+  --oria-text-primary: #23201c;
+  --oria-text-secondary: #5e574e;
+  --oria-text-tertiary: #787065;
+  --oria-border-subtle: rgba(255, 255, 255, 0.45);
+  --oria-divider: rgba(120, 109, 92, 0.18);
+  --oria-success: #4f7a5b;
+  --oria-warning: #b37a2e;
+  --oria-error: #a94a44;
+  --oria-error-soft: rgba(169, 74, 68, 0.12);
+  --oria-hl-amber: rgba(243, 201, 105, 0.34);
+  --oria-hl-sage: rgba(139, 184, 150, 0.34);
+  --oria-hl-sky: rgba(128, 175, 203, 0.34);
+  --oria-hl-rose: rgba(214, 147, 155, 0.34);
+  --oria-hl-lavender: rgba(167, 155, 201, 0.34);
+  --oria-glass: rgba(245, 242, 236, 0.80);
+  --oria-scrim: rgba(26, 23, 20, 0.42);
+  --oria-artwork-opacity: 0.42;
+}
+
+[data-theme="sepia"] {
+  --oria-bg: #ede0c8;
+  --oria-surface: #f2e6d0;
+  --oria-surface-elevated: #f7eeda;
+  --oria-surface-pressed: #e4d5ba;
+  --oria-surface-inset: #e5d7be;
+  --oria-shadow-light: #fcf5e6;
+  --oria-shadow-dark: #c2af8e;
+  --oria-bevel-light: rgba(255, 249, 237, 0.68);
+  --oria-bevel-dark: rgba(139, 112, 72, 0.24);
+  --oria-accent: #8c5b27;
+  --oria-on-accent: #fffaf2;
+  --oria-accent-soft: rgba(140, 91, 39, 0.16);
+  --oria-secondary: #566b5e;
+  --oria-text-primary: #33261a;
+  --oria-text-secondary: #66513c;
+  --oria-text-tertiary: #7d664f;
+  --oria-border-subtle: rgba(255, 245, 226, 0.4);
+  --oria-divider: rgba(122, 95, 62, 0.2);
+  --oria-success: #4c7554;
+  --oria-warning: #a66b22;
+  --oria-error: #9f423b;
+  --oria-error-soft: rgba(159, 66, 59, 0.12);
+  --oria-hl-amber: rgba(230, 181, 84, 0.34);
+  --oria-hl-sage: rgba(127, 168, 132, 0.32);
+  --oria-hl-sky: rgba(112, 157, 184, 0.32);
+  --oria-hl-rose: rgba(201, 127, 135, 0.32);
+  --oria-hl-lavender: rgba(152, 137, 184, 0.32);
+  --oria-glass: rgba(247, 238, 218, 0.82);
+  --oria-scrim: rgba(34, 24, 14, 0.44);
+  --oria-artwork-opacity: 0.32;
+}
+
+[data-theme="dark"] {
+  --oria-bg: #1f2227;
+  --oria-surface: #23272d;
+  --oria-surface-elevated: #282d34;
+  --oria-surface-pressed: #1b1e23;
+  --oria-surface-inset: #1b1e22;
+  --oria-shadow-light: #323740;
+  --oria-shadow-dark: #121418;
+  --oria-bevel-light: rgba(255, 255, 255, 0.12);
+  --oria-bevel-dark: rgba(10, 11, 13, 0.45);
+  --oria-accent: #cfa75e;
+  --oria-on-accent: #1e1a12;
+  --oria-accent-soft: rgba(207, 167, 94, 0.18);
+  --oria-secondary: #7ca0b2;
+  --oria-text-primary: #ece7df;
+  --oria-text-secondary: #afa99f;
+  --oria-text-tertiary: #8c867c;
+  --oria-border-subtle: rgba(255, 255, 255, 0.12);
+  --oria-divider: rgba(255, 255, 255, 0.14);
+  --oria-success: #74a882;
+  --oria-warning: #d99e4e;
+  --oria-error: #dc736d;
+  --oria-error-soft: rgba(220, 115, 109, 0.16);
+  --oria-hl-amber: rgba(214, 172, 82, 0.28);
+  --oria-hl-sage: rgba(110, 160, 123, 0.28);
+  --oria-hl-sky: rgba(103, 151, 181, 0.28);
+  --oria-hl-rose: rgba(194, 122, 130, 0.28);
+  --oria-hl-lavender: rgba(145, 130, 186, 0.28);
+  --oria-glass: rgba(40, 45, 52, 0.78);
+  --oria-scrim: rgba(0, 0, 0, 0.6);
+  --oria-artwork-opacity: 0.12;
+}
+
+[data-theme="amoled"] {
+  --oria-bg: #000000;
+  --oria-surface: #0a0a0c;
+  --oria-surface-elevated: #111215;
+  --oria-surface-pressed: #050506;
+  --oria-surface-inset: #040405;
+  --oria-shadow-light: #23252b;
+  --oria-shadow-dark: #000000;
+  --oria-bevel-light: rgba(255, 255, 255, 0.11);
+  --oria-bevel-dark: rgba(0, 0, 0, 0.7);
+  --oria-accent: #d6b069;
+  --oria-on-accent: #14110b;
+  --oria-accent-soft: rgba(214, 176, 105, 0.18);
+  --oria-secondary: #83a8ba;
+  --oria-text-primary: #f1ece4;
+  --oria-text-secondary: #a8a29a;
+  --oria-text-tertiary: #847f77;
+  --oria-border-subtle: rgba(255, 255, 255, 0.12);
+  --oria-divider: rgba(255, 255, 255, 0.12);
+  --oria-success: #78af87;
+  --oria-warning: #dda558;
+  --oria-error: #e07c76;
+  --oria-error-soft: rgba(224, 124, 118, 0.16);
+  --oria-hl-amber: rgba(217, 177, 91, 0.25);
+  --oria-hl-sage: rgba(115, 168, 130, 0.25);
+  --oria-hl-sky: rgba(107, 157, 189, 0.25);
+  --oria-hl-rose: rgba(200, 128, 136, 0.25);
+  --oria-hl-lavender: rgba(152, 137, 194, 0.25);
+  --oria-glass: rgba(18, 20, 24, 0.8);
+  --oria-scrim: rgba(0, 0, 0, 0.75);
+  --oria-artwork-opacity: 0.08;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--oria-bg);
+    color: var(--oria-text-primary);
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+}
+
+/* Tactile Warm Neumorphic Surface Utilities */
+.font-display {
+  font-family: "Cormorant Garamond", Georgia, serif;
+}
+
+.font-scripture-lora {
+  font-family: "Lora", Georgia, serif;
+}
+
+.font-scripture-literata {
+  font-family: "Literata", Georgia, serif;
+}
+
+.font-scripture-source {
+  font-family: "Source Serif 4", Georgia, serif;
+}
+
+.font-scripture-cormorant {
+  font-family: "Cormorant Garamond", Georgia, serif;
+}
+
+.font-scripture-sans {
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+.oria-raised {
+  background-color: var(--oria-surface);
+  box-shadow:
+    -6px -6px 14px var(--oria-shadow-light),
+    6px 6px 16px var(--oria-shadow-dark),
+    inset 1px 1px 0 var(--oria-bevel-light),
+    inset -1px -1px 0 var(--oria-bevel-dark);
+}
+
+.oria-raised-sm {
+  background-color: var(--oria-surface);
+  box-shadow:
+    -3px -3px 8px var(--oria-shadow-light),
+    3px 3px 9px var(--oria-shadow-dark),
+    inset 1px 1px 0 var(--oria-bevel-light);
+}
+
+.oria-raised-lg {
+  background-color: var(--oria-surface-elevated);
+  box-shadow:
+    -8px -8px 20px var(--oria-shadow-light),
+    10px 10px 24px var(--oria-shadow-dark),
+    inset 1px 1px 0 var(--oria-bevel-light),
+    inset -1px -1px 0 var(--oria-bevel-dark);
+}
+
+.oria-inset {
+  background-color: var(--oria-surface-inset);
+  box-shadow:
+    inset 3px 3px 7px var(--oria-shadow-dark),
+    inset -3px -3px 7px var(--oria-shadow-light);
+}
+
+.oria-inset-sm {
+  background-color: var(--oria-surface-inset);
+  box-shadow:
+    inset 2px 2px 5px var(--oria-shadow-dark),
+    inset -2px -2px 5px var(--oria-shadow-light);
+}
+
+.oria-glass-nav {
+  background-color: var(--oria-glass);
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.16),
+    inset 0 1px 0 var(--oria-bevel-light),
+    inset 0 -1px 0 var(--oria-accent-soft);
+  border: 1px solid var(--oria-border-subtle);
+}
+
+.oria-pressable {
+  transition:
+    transform 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 140ms ease;
+}
+
+.oria-pressable:active {
+  transform: scale(0.98);
+  box-shadow:
+    inset 2px 2px 5px var(--oria-shadow-dark),
+    inset -2px -2px 5px var(--oria-shadow-light);
+}
+
+.oria-no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.oria-no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes oria-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes oria-sheet-up {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes oria-bar-pulse {
+  0%, 100% {
+    transform: scaleY(0.75);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scaleY(1.1);
+    opacity: 1;
+  }
+}
+
+.animate-oria-fade {
+  animation: oria-fade-in 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-oria-sheet {
+  animation: oria-sheet-up 240ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-oria-bar {
+  animation: oria-bar-pulse 900ms ease-in-out infinite;
+}
